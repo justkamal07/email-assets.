@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="dark light">
+<title>Opening…</title>
+<!--
+  Tracked link redirect for Kamal's emails.
+
+  Every link in an email points here:
+    /email-assets./go/?l=<link>&c=<campaign>&s=<section>
+  The page sends one PostHog event, then forwards to the real address.
+
+  PostHog project: the one on justkamalthings.com (US cloud).
+  Event:      email_link_clicked
+  Properties: email_campaign, email_recipient, email_link, email_section,
+              destination_url, is_owner, $os, $device_type, $browser
+
+  Mark your own phone or laptop once, so your test clicks are tagged
+  is_owner = true:   /email-assets./go/?owner=1
+  Undo:              /email-assets./go/?owner=0
+
+  Only links listed in LINKS can be opened, so this is not an open redirect.
+-->
+<style>
+  html, body { margin: 0; height: 100%; background: #06141B; color: #A7BDB9; }
+  body { font: 500 11px/14px "DM Mono", "SF Mono", ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.08em; text-transform: uppercase; }
+  .wrap { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; }
+  .ribbon { width: 132px; height: 3px; border-radius: 3px; background: linear-gradient(90deg, #00324D, #00476A, #006C84, #009289, #00BC91, #00E38A); animation: drift 1.2s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
+  @keyframes drift { 0%, 100% { opacity: .35; transform: scaleX(.55); } 50% { opacity: 1; transform: scaleX(1); } }
+  @media (prefers-reduced-motion: reduce) { .ribbon { animation: none; } }
+  a { color: #3ECF8E; }
+</style>
+</head>
+<body>
+<div class="wrap"><div class="ribbon"></div><div id="msg">Opening</div></div>
+<script>
+(function () {
+  var TOKEN = 'phc_CvsCTVvN75ekJxSSstC8HDUKmKZDaQEv45ytM4EXJGrz';
+  var HOST = 'https://us.i.posthog.com';
+  var HOME = 'https://www.justkamalthings.com/';
+
+  // Every address an email may open. utm:false for non-web links.
+  var LINKS = {
+    'northern-lights': { url: 'https://aurora-northern-lights.vercel.app/' },
+    'nl-team':         { url: 'https://aurora-northern-lights.vercel.app/#team' },
+    'slidea':          { url: 'https://slidea.com/' },
+    'licaverse':       { url: 'https://www.justkamalthings.com/licaverse' },
+    'producthunt':     { url: 'https://www.producthunt.com/products/zenmode-os-android-launcher' },
+    'unhooked':        { url: 'https://zenmodeos.com/story/index.html' },
+    'zenmode':         { url: 'https://zenmodeos.com/' },
+    'github':          { url: 'https://github.com/justkamal07' },
+    'portfolio':       { url: 'https://www.justkamalthings.com/' },
+    'awwwards':        { url: 'https://www.awwwards.com/sites/kamals-folio' },
+    'mozhi':           { url: 'https://mozhi-khaki.vercel.app/' },
+    'obspec':          { url: 'https://justkamal07.github.io/obspec/' },
+    'taste-mcp':       { url: 'https://tasteagent.vercel.app/' },
+    'build365':        { url: 'https://justkamal07.github.io/email-assets./build365/' },
+    'linkedin':        { url: 'https://www.linkedin.com/in/kamalraaj07/', utm: false },
+    'certifications':  { url: 'https://www.linkedin.com/in/kamalraaj07/details/certifications/', utm: false },
+    'meet':            { url: 'mailto:kr07.work@gmail.com?subject=Let%E2%80%99s%20meet%20%C2%B7%20Kamal%20%C3%97%20Aurora', utm: false },
+    'whatsapp':        { url: 'https://wa.me/919384978318?text=Hi%20Kamal%2C%20Mehul%20here.', utm: false },
+    'call':            { url: 'tel:+919384978318', utm: false }
+  };
+
+  var msg = document.getElementById('msg');
+  var q = new URLSearchParams(location.search);
+
+  // Owner mode: tag this device's clicks, then stop.
+  if (q.has('owner')) {
+    try {
+      if (q.get('owner') === '1') { localStorage.setItem('kamal_owner', '1'); msg.textContent = 'This device is marked as yours'; }
+      else { localStorage.removeItem('kamal_owner'); msg.textContent = 'This device is no longer marked'; }
+    } catch (e) { msg.textContent = 'Could not save on this browser'; }
+    return;
+  }
+
+  var slug = (q.get('l') || '').toLowerCase();
+  var link = LINKS[slug];
+  var campaign = q.get('c') || 'unknown';
+  var section = q.get('s') || '';
+  var recipient = q.get('r') || (campaign.split('-')[1] || 'unknown');
+  var dest = link ? link.url : HOME;
+
+  if (link && link.utm !== false && /^https?:/i.test(dest)) {
+    try {
+      var u = new URL(dest);
+      u.searchParams.set('utm_source', 'email');
+      u.searchParams.set('utm_medium', 'email');
+      u.searchParams.set('utm_campaign', campaign);
+      u.searchParams.set('utm_content', slug);
+      dest = u.toString();
+    } catch (e) {}
+  }
+
+  var owner = false;
+  try { owner = localStorage.getItem('kamal_owner') === '1'; } catch (e) {}
+
+  var ua = navigator.userAgent || '';
+  var os = /iPhone|iPad|iPod/.test(ua) ? 'iOS' : /Android/.test(ua) ? 'Android' : /Mac OS X/.test(ua) ? 'Mac OS X' : /Windows/.test(ua) ? 'Windows' : /Linux/.test(ua) ? 'Linux' : 'Other';
+  var device = /iPad|Tablet/.test(ua) ? 'Tablet' : /Mobi|iPhone|Android/.test(ua) ? 'Mobile' : 'Desktop';
+  var browser = /Edg\//.test(ua) ? 'Edge' : /GSA\//.test(ua) ? 'Google app' : /CriOS|Chrome\//.test(ua) ? 'Chrome' : /FxiOS|Firefox\//.test(ua) ? 'Firefox' : /Safari\//.test(ua) ? 'Safari' : 'Other';
+
+  var payload = {
+    api_key: TOKEN,
+    event: 'email_link_clicked',
+    distinct_id: 'email-' + campaign,
+    timestamp: new Date().toISOString(),
+    properties: {
+      email_campaign: campaign,
+      email_recipient: recipient,
+      email_link: slug || '(none)',
+      email_section: section,
+      destination_url: dest,
+      is_owner: owner,
+      $current_url: location.href,
+      $referrer: document.referrer || '$direct',
+      $os: os,
+      $device_type: device,
+      $browser: browser,
+      $raw_user_agent: ua,
+      $lib: 'email-go',
+      $set: { email_campaign: campaign, email_recipient: recipient }
+    }
+  };
+
+  var left = false;
+  function go() {
+    if (left) return;
+    left = true;
+    if (/^(mailto|tel):/i.test(dest)) {
+      location.href = dest;
+      msg.innerHTML = 'Opened. <a href="' + HOME + '">Back to Kamal&rsquo;s folio</a>';
+    } else {
+      location.replace(dest);
+    }
+  }
+
+  try {
+    fetch(HOST + '/i/v0/e/', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+      keepalive: true
+    }).then(go, go);
+  } catch (e) { go(); }
+  setTimeout(go, 1500);
+})();
+</script>
+<noscript><meta http-equiv="refresh" content="0;url=https://www.justkamalthings.com/"></noscript>
+</body>
+</html>
