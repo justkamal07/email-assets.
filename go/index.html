@@ -16,7 +16,10 @@
   PostHog project: the one on justkamalthings.com (US cloud).
   Event:      email_link_clicked
   Properties: email_campaign, email_recipient, email_link, email_section,
-              destination_url, is_owner, $os, $device_type, $browser
+              destination_url, is_owner, $os, $device_type, $browser,
+              $timezone, $browser_language, $screen_width/height,
+              $viewport_width, first_visit_on_device
+              (+ $geoip_* city/country, added by PostHog from the click's IP)
 
   Mark your own phone or laptop once, so your test clicks are tagged
   is_owner = true:   /email-assets./go/?owner=1
@@ -102,6 +105,15 @@
 
   var owner = false;
   try { owner = localStorage.getItem('kamal_owner') === '1'; } catch (e) {}
+  // Extra context: location hints that work even when GeoIP is off, and repeat-visit detection.
+  var tz = '', lang = '', firstOnDevice = true;
+  try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+  try { lang = navigator.language || ''; } catch (e) {}
+  try {
+    var seenKey = 'kamal_seen_' + campaign;
+    firstOnDevice = !localStorage.getItem(seenKey);
+    localStorage.setItem(seenKey, new Date().toISOString());
+  } catch (e) {}
 
   var ua = navigator.userAgent || '';
   var os = /iPhone|iPad|iPod/.test(ua) ? 'iOS' : /Android/.test(ua) ? 'Android' : /Mac OS X/.test(ua) ? 'Mac OS X' : /Windows/.test(ua) ? 'Windows' : /Linux/.test(ua) ? 'Linux' : 'Other';
@@ -126,6 +138,12 @@
       $device_type: device,
       $browser: browser,
       $raw_user_agent: ua,
+      $timezone: tz,
+      $browser_language: lang,
+      $screen_width: (window.screen && screen.width) || null,
+      $screen_height: (window.screen && screen.height) || null,
+      $viewport_width: window.innerWidth || null,
+      first_visit_on_device: firstOnDevice,
       $lib: 'email-go',
       $set: { email_campaign: campaign, email_recipient: recipient }
     }
