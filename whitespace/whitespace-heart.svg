@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="660" viewBox="0 0 800 660">
+  <defs>
+    <linearGradient id="body" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1C2330"/>
+      <stop offset="0.42" stop-color="#25424A"/>
+      <stop offset="0.78" stop-color="#4F7A63"/>
+      <stop offset="1" stop-color="#9CC78B"/>
+    </linearGradient>
+    <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.20"/>
+      <stop offset="0.18" stop-color="#FFFFFF" stop-opacity="0.04"/>
+      <stop offset="0.4" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="0.55" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="0.78" stop-color="#D9F2C9" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="gold" cx="0.36" cy="0.30" r="0.85">
+      <stop offset="0" stop-color="#FFF1C4"/>
+      <stop offset="0.38" stop-color="#F6C865"/>
+      <stop offset="0.78" stop-color="#DE9A36"/>
+      <stop offset="1" stop-color="#C47F26"/>
+    </radialGradient>
+    <path id="m" d="M28,0 H532 A28,28 0 0 1 560,28 V102 H0 V28 A28,28 0 0 1 28,0 Z M0,190 H364 V420 H28 A28,28 0 0 1 0,392 Z M452,190 H560 V392 A28,28 0 0 1 532,420 H452 Z"/>
+    <clipPath id="mclip"><use href="#m"/></clipPath>
+    <path id="h" d="M50,88 C20,66 2,48 2,28 C2,13 13,2 27,2 C37,2 45,7 50,15 C55,7 63,2 73,2 C87,2 98,13 98,28 C98,48 80,66 50,88 Z"/>
+    <filter id="blur18" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="22"/></filter>
+    <filter id="blur10" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="12"/></filter>
+    <filter id="blur4" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3"/></filter>
+  </defs>
+
+  <g transform="translate(120,110)">
+    <!-- sage glow -->
+    <use href="#m" fill="#7FB37A" opacity="0.6" filter="url(#blur18)"/>
+    <!-- drop shadow -->
+    <use href="#m" fill="#1C2330" opacity="0.28" transform="translate(0,20)" filter="url(#blur10)"/>
+    <!-- body -->
+    <use href="#m" fill="url(#body)"/>
+    <!-- gloss + sheen -->
+    <g clip-path="url(#mclip)">
+      <rect x="0" y="0" width="560" height="102" fill="url(#gloss)"/>
+      <rect x="0" y="190" width="560" height="230" fill="url(#gloss)"/>
+      <rect x="0" y="0" width="560" height="420" fill="url(#sheen)"/>
+      <!-- top edge highlight -->
+      <use href="#m" fill="none" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="3"/>
+    </g>
+  </g>
+
+  <!-- heart badge, sitting in the white space where the T meets -->
+  <g transform="translate(528,256)">
+    <g transform="translate(0,16)" opacity="0.32" filter="url(#blur10)">
+      <use href="#h" transform="scale(1.9) translate(-50,-45)" fill="#1C2330" stroke="#1C2330" stroke-width="18" stroke-linejoin="round"/>
+    </g>
+    <use href="#h" transform="scale(1.9) translate(-50,-45)" fill="#F7F6F2" stroke="#F7F6F2" stroke-width="18" stroke-linejoin="round"/>
+    <use href="#h" transform="scale(1.9) translate(-50,-45)" fill="url(#gold)"/>
+    <!-- inner rim shade -->
+    <use href="#h" transform="scale(1.9) translate(-50,-45)" fill="none" stroke="#B9741F" stroke-opacity="0.35" stroke-width="2"/>
+    <!-- specular -->
+    <ellipse cx="-42" cy="-38" rx="30" ry="16" transform="rotate(-28 -42 -38)" fill="#FFFFFF" opacity="0.55" filter="url(#blur4)"/>
+  </g>
+</svg>

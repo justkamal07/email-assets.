@@ -9,6 +9,7 @@ Hosted images and static pages used by ZenMode OS and Build 365 emails and marke
 | `build365/` | Assets for the Build 365 marketing site and live demo |
 | `clueso-reply/` | Images for the Clueso reply email |
 | `clueso-promise/` | Images and web fonts (Nohemi, Geist) for the Clueso "promise kept" email, Dec 2026 |
+| `whitespace/` | Whitespace mark with a heart, for the Whitespace founding engineer application, Dec 2026 |
 | `index.html` | The published marketing page |
 | `*.png`, `*.gif` | Standalone email images (ZenMode OS clip, product shots, animated demos) |
 | `.nojekyll` | Tells GitHub Pages to serve files as they are |
